@@ -1,0 +1,9 @@
+{{ if ne .Release.Namespace "default" }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  type: ExternalName
+  externalName: ssed-backend-svc.default.svc.cluster.local
+{{ end }}
